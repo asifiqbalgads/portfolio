@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">Responsive web design</title>
+  <rect x="9" y="12" width="46" height="34" rx="4" stroke="#021520" stroke-width="2.4"/>
+  <path d="M9 22h46" stroke="#021520" stroke-width="2.2"/>
+  <circle cx="16" cy="17" r="1.4" fill="#f0b429" stroke="none"/>
+  <circle cx="21" cy="17" r="1.4" fill="#4facfe" stroke="none"/>
+  <path d="M19 30h12M19 35h20M19 40h11" stroke="#5e6b77" stroke-width="2"/>
+  <path d="M27 54h10M32 46v8" stroke="#021520" stroke-width="2.4"/>
+  <path d="m43 31 5 5-5 5" stroke="#c99a20" stroke-width="2.4"/>
+</svg>

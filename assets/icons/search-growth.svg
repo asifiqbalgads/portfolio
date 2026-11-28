@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title">
+  <title id="title">Search and growth</title>
+  <circle cx="27" cy="27" r="16" stroke="#021520" stroke-width="2.4"/>
+  <path d="m38.5 38.5 13 13" stroke="#021520" stroke-width="2.8"/>
+  <path d="m18 32 7-7 5 4 9-11" stroke="#c99a20" stroke-width="2.6"/>
+  <circle cx="18" cy="32" r="2.2" fill="#f0b429" stroke="none"/>
+  <circle cx="39" cy="18" r="2.8" fill="#00d4aa" stroke="none"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="title desc">
+  <title id="title">Asif Iqbal digital growth mark</title>
+  <desc id="desc">A rising measurement line inside an open digital frame.</desc>
+  <g fill="none" stroke="#021520" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 28V19a5 5 0 0 1 5-5h9M52 14h9a5 5 0 0 1 5 5v9M66 52v9a5 5 0 0 1-5 5h-9M28 66h-9a5 5 0 0 1-5-5v-9" stroke-width="2.5"/>
+    <path d="m20 52 12-12 9 5 16-18" stroke="#c99a20" stroke-width="4"/>
+  </g>
+  <circle cx="20" cy="52" r="3.5" fill="#f0b429"/>
+  <circle cx="32" cy="40" r="3" fill="#021520"/>
+  <circle cx="41" cy="45" r="3" fill="#0d3348"/>
+  <circle cx="57" cy="27" r="4" fill="#00d4aa"/>
+</svg>
