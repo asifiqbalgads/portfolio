@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 90" role="img" aria-labelledby="title desc">
+  <title id="title">Md. Asif Iqbal — Digital Marketing &amp; Web Solutions</title>
+  <desc id="desc">Personal brand wordmark for use on a dark background.</desc>
+  <g transform="translate(3 7)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 28V19a5 5 0 0 1 5-5h9M52 14h9a5 5 0 0 1 5 5v9M66 52v9a5 5 0 0 1-5 5h-9M28 66h-9a5 5 0 0 1-5-5v-9" stroke-width="2.5"/>
+    <path d="m20 52 12-12 9 5 16-18" stroke="#f0b429" stroke-width="4"/>
+  </g>
+  <circle cx="23" cy="59" r="3.5" fill="#f0b429"/>
+  <circle cx="35" cy="47" r="3" fill="#ffffff"/>
+  <circle cx="44" cy="52" r="3" fill="#4facfe"/>
+  <circle cx="60" cy="34" r="4" fill="#00d4aa"/>
+  <text x="94" y="43" fill="#ffffff" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="750" letter-spacing="-0.8">Md. Asif Iqbal</text>
+  <text x="96" y="68" fill="#eef0f3" font-family="Manrope, Arial, sans-serif" font-size="17" font-weight="650" letter-spacing="0.15">Digital Marketing &amp; Web Solutions</text>
+</svg>
