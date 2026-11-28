@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t d">
+  <title id="t">Asif Iqbal monogram</title>
+  <desc id="d">A geometric letter A with a rising gold measurement line and a teal node at its apex.</desc>
+  
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.4 53.6 L29.4 12.4" stroke="#021520" stroke-width="7.4"/>
+    <path d="M38.6 12.4 L58.6 53.6" stroke="#021520" stroke-width="7.4"/>
+    <path d="M17.2 44.6 L46.2 39.2" stroke="#f0b429" stroke-width="6"/>
+  </g>
+  <circle cx="46.2" cy="39.2" r="4.9" fill="#00d4aa"/>
+  <circle cx="46.2" cy="39.2" r="1.85" fill="#021520"/>
+</svg>
