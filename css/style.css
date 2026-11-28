@@ -249,13 +249,48 @@ button {
 /* Hero */
 .hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   padding: clamp(70px, 8.8vw, 112px) 0 clamp(64px, 7vw, 88px);
-  background: var(--paper);
+  background:
+    radial-gradient(ellipse at 83% 18%, rgba(240, 180, 41, 0.13), transparent 40%),
+    radial-gradient(ellipse at 8% 96%, rgba(0, 212, 170, 0.055), transparent 34%),
+    linear-gradient(118deg, var(--paper) 0%, var(--white) 58%, var(--paper) 100%);
   border-bottom: 1px solid var(--line-soft);
 }
 
+.hero::before {
+  position: absolute;
+  z-index: 0;
+  top: -330px;
+  right: -230px;
+  width: min(72vw, 860px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(2, 21, 32, 0.055);
+  border-radius: 50%;
+  box-shadow: 0 0 0 46px rgba(240, 180, 41, 0.035), 0 0 0 92px rgba(2, 21, 32, 0.018);
+  content: "";
+  pointer-events: none;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 0;
+  width: min(30vw, 340px);
+  height: 190px;
+  background-image: radial-gradient(rgba(13, 51, 72, 0.16) 1px, transparent 1px);
+  background-size: 14px 14px;
+  content: "";
+  opacity: 0.32;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #000, transparent);
+}
+
 .hero-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
   align-items: center;
@@ -278,11 +313,18 @@ button {
 }
 
 .eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: 9px;
+  margin-bottom: 25px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  box-shadow: 0 5px 18px rgba(2, 21, 32, 0.035);
+  font-size: 10px;
+  letter-spacing: 1.1px;
 }
 
 .eyebrow-mark {
@@ -292,6 +334,7 @@ button {
   background: var(--gold);
   border: 2px solid var(--ink);
   border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(240, 180, 41, 0.14);
 }
 
 .eyebrow-divider {
@@ -302,22 +345,23 @@ button {
   max-width: 700px;
   margin: 0;
   font-size: clamp(46px, 5.5vw, 74px);
-  font-weight: 750;
-  letter-spacing: -0.065em;
-  line-height: 1.04;
+  font-weight: 760;
+  letter-spacing: -0.067em;
+  line-height: 1.025;
+  text-wrap: balance;
 }
 
 .headline-accent {
   text-decoration: underline;
   text-decoration-color: var(--gold);
-  text-decoration-thickness: 0.11em;
-  text-underline-offset: 0.08em;
+  text-decoration-thickness: 0.13em;
+  text-underline-offset: 0.09em;
   text-decoration-skip-ink: none;
 }
 
 .hero-lead {
   max-width: 590px;
-  margin: 24px 0 0;
+  margin: 25px 0 0;
   color: var(--muted);
   font-size: clamp(16px, 1.45vw, 18px);
   line-height: 1.8;
@@ -333,7 +377,7 @@ button {
   align-items: center;
   flex-wrap: wrap;
   gap: 13px;
-  margin-top: 30px;
+  margin-top: 29px;
 }
 
 .button {
@@ -365,18 +409,19 @@ button {
   color: var(--ink);
   background: var(--gold);
   border-color: var(--gold);
+  box-shadow: 0 8px 22px rgba(240, 180, 41, 0.2);
 }
 
 .button--primary:hover {
   background: var(--gold-light);
   border-color: var(--gold-light);
-  box-shadow: 0 7px 18px rgba(2, 21, 32, 0.12);
+  box-shadow: 0 11px 28px rgba(2, 21, 32, 0.14);
   transform: translateY(-2px);
 }
 
 .button--quiet {
   color: var(--ink);
-  background: transparent;
+  background: rgba(255, 255, 255, 0.58);
   border-color: var(--line);
 }
 
@@ -387,49 +432,92 @@ button {
 }
 
 .hero-specialties {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  gap: 7px 22px;
-  margin: 34px 0 0;
-  padding: 19px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 29px 0 0;
+  padding: 18px 0 0;
   border-top: 1px solid var(--line);
   list-style: none;
 }
 
 .hero-specialties li {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 7px;
   color: var(--ink-soft);
-  font-size: 12px;
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(2, 21, 32, 0.025);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.3;
 }
 
 .hero-specialties li span {
-  margin-right: 6px;
-  color: var(--ink-soft);
-  font-size: 10px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  color: var(--ink);
+  background: rgba(240, 180, 41, 0.24);
+  border-radius: 50%;
+  font-size: 8px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
 }
 
 .hero-visual {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 470px;
   justify-self: end;
 }
 
+.hero-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: -8% -9% -7% 8%;
+  background: radial-gradient(ellipse, rgba(240, 180, 41, 0.2) 0%, rgba(240, 180, 41, 0.08) 42%, transparent 72%);
+  border-radius: 48%;
+  content: "";
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.hero-visual::after {
+  position: absolute;
+  z-index: 0;
+  top: -21px;
+  right: -13px;
+  width: 126px;
+  height: 126px;
+  background-image: radial-gradient(var(--gold-deep) 1px, transparent 1px);
+  background-size: 12px 12px;
+  content: "";
+  opacity: 0.24;
+  pointer-events: none;
+}
+
 .portrait-frame {
   position: relative;
-  z-index: 0;
+  z-index: 1;
   width: 100%;
-  max-width: 430px;
+  max-width: 448px;
   margin-left: auto;
 }
 
 .portrait-frame::before {
   position: absolute;
   z-index: -1;
-  inset: -13px 13px 13px -13px;
+  inset: -14px 14px 14px -14px;
   border: 1px solid var(--gold-light);
-  border-radius: 7px;
+  border-radius: 11px;
   content: "";
 }
 
@@ -440,12 +528,13 @@ button {
   object-fit: cover;
   object-position: center;
   border: 1px solid rgba(2, 21, 32, 0.12);
-  border-radius: 6px;
-  box-shadow: var(--shadow-soft);
+  border-radius: 9px;
+  box-shadow: 0 26px 70px rgba(2, 21, 32, 0.16), 0 0 0 7px rgba(240, 180, 41, 0.045);
 }
 
 .portrait-caption {
   position: absolute;
+  z-index: 2;
   right: 14px;
   bottom: 14px;
   left: 14px;
@@ -456,6 +545,8 @@ button {
   color: var(--white);
   background: rgba(2, 21, 32, 0.9);
   border-left: 3px solid var(--gold);
+  border-radius: 0 0 5px 5px;
+  backdrop-filter: blur(8px);
 }
 
 .portrait-caption-name {
@@ -472,22 +563,64 @@ button {
   line-height: 1.5;
 }
 
-.portrait-note {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 21px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
+.hero-platform-card {
+  position: absolute;
+  z-index: 3;
+  bottom: 84px;
+  left: -48px;
+  width: 226px;
+  padding: 14px 15px 13px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+  box-shadow: 0 17px 42px rgba(2, 21, 32, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.hero-platform-label {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
-.portrait-note-line {
+.hero-platform-logos {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-platform-logos li {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  place-items: center;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+}
+
+.hero-platform-logos img {
   width: 27px;
-  height: 1px;
-  background: var(--gold-deep);
+  height: 27px;
+  object-fit: contain;
+}
+
+.hero-platform-caption {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 /* Section foundations */
@@ -1654,6 +1787,17 @@ button {
     padding-bottom: 60px;
   }
 
+  .hero::before {
+    top: -230px;
+    right: -285px;
+    width: 520px;
+  }
+
+  .hero::after {
+    width: 180px;
+    height: 105px;
+  }
+
   .hero-layout {
     gap: 38px;
   }
@@ -1685,6 +1829,21 @@ button {
 
   .hero-visual {
     max-width: 390px;
+  }
+
+  .hero-visual::after {
+    top: -13px;
+    right: -5px;
+    width: 92px;
+    height: 92px;
+  }
+
+  .hero-platform-card {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: min(100%, 226px);
+    margin: 12px 0 0 auto;
   }
 
   .portrait-frame::before {
