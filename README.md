@@ -24,7 +24,7 @@ Built with semantic HTML5, mobile-first CSS3 and vanilla JavaScript. No build st
 
 - **Logo:** the original personal brand mark is preserved. The supplied lightning-bolt growth mark is used as the primary logo (with an inverse version added for dark surfaces), and the original signature wordmark artwork (`images/logo.webp`) is shown unaltered in the contact panel.
 - **Colour palette:** original values only — ink `#021520`, `#0b2e40`, `#0d3348`, gold `#f0b429`, `#dda32d`, `#c99a20`, paper `#f8f7f2`, mist `#eef0f3`, text `#5e6b77`, plus the original accent/service colours `#00d4aa`, `#4facfe`, `#25d366`, `#0077b5`.
-- **Imagery:** all photography and reporting imagery is the original website's own material (`images/hero.webp`, the two Google Ads report screenshots). No stock or AI-generated imagery is presented as real client work. The reports are shown unretouched, with figures exactly as recorded.
+- **Imagery:** all photography is the original website's own material (`images/hero.webp`). No stock or AI-generated imagery is presented as real client work.
 - **Typography (from the approved list):** **Oswald** for display headings (condensed, editorial, industry-appropriate for a performance marketing specialist) and **Manrope** for body copy and UI. Both are self-hosted.
 
 ---
@@ -37,7 +37,6 @@ Key design decisions:
 
 - Asymmetric hero: full-bleed headline above a two-column composition (copy + portrait card with a service ledger). No centred "hero template".
 - Services as a **data ledger** — numbered rows with capability chips and platform marks, not repeated rounded cards.
-- Original Google Ads reports presented as evidence, with an honest disclaimer.
 - Deep-navy "standards" band and contact section to alternate rhythm; a single gold CTA colour throughout.
 - Mobile-first: the layout is composed at 360 px upward, the mobile menu is a full-height sheet with a phone/email footer, and the floating WhatsApp button never overlaps the footer or the menu.
 
@@ -47,12 +46,11 @@ Key design decisions:
 2. Signature hero + five-service ticker strip
 3. Profile / positioning statement and proof statistics
 4. Services (five, numbered ledger rows)
-5. Selected work — original Google Ads reports with lightbox
-6. Working standards (why choose us)
-7. Toolkit by discipline
-8. Certifications (original certificate documents, lightbox)
-9. Contact and final CTA (direct contact panel + signature)
-10. Footer and floating WhatsApp action
+5. Working standards (why choose us)
+6. Toolkit by discipline
+7. Certifications (original certificate documents, lightbox)
+8. Contact and final CTA (direct contact panel + signature)
+9. Footer and floating WhatsApp action
 
 ---
 
@@ -66,12 +64,12 @@ Key design decisions:
 ├── js/
 │   └── script.js               # Nav, scroll state, scrollspy, reveal, lightbox
 ├── fonts/                      # Self-hosted Oswald + Manrope (SIL OFL)
-├── images/                     # Original site photography (hero, portfolio reports)
+├── images/                     # Original site photography (hero portrait)
 ├── assets/
 │   ├── logo/                   # Original mark, inverse mark, favicon, touch icon
 │   ├── icons/brands/           # Original vendor/platform SVG marks
 │   ├── certificates/           # Original certificate documents + optimised thumbs
-│   └── images/                 # Social card and optimised report images
+│   └── images/                 # Social card (PNG + editable SVG)
 ├── robots.txt
 ├── sitemap.xml
 ├── .nojekyll
@@ -108,7 +106,7 @@ No build step is required.
 
 - **No fake functionality.** There is no contact form: all contact actions use the real email, phone, WhatsApp and Calendly destinations. No simulated submission or success message exists.
 - **Accessibility:** semantic landmarks, a skip link, visible focus states, `aria-expanded` on the menu toggle, focus return from the lightbox dialog, 44 px+ touch targets, keyboard-operable lightboxes, and reduced-motion support. Small gold text uses a darkened token (`#8a6512`) so small-text contrast meets WCAG AA (4.5:1+) on paper and white.
-- **Performance:** a single CSS file and a single deferred JS file; locally hosted subset fonts; WebP report thumbnails; the four certificate images are lazy-loaded as ~20–30 KB WebP thumbs with the full-resolution originals opening only in the lightbox.
+- **Performance:** a single CSS file and a single deferred JS file; locally hosted subset fonts; the four certificate images are lazy-loaded as ~20–30 KB WebP thumbs with the full-resolution originals opening only in the lightbox.
 - **SEO:** descriptive title/description, Open Graph and Twitter cards with a dedicated 1200×630 social image, and Person JSON-LD (contact details, `knowsAbout`, `hasCredential`).
 - **Noindex:** the demo uses `<meta name="robots" content="noindex, nofollow">` as required so it does not compete with the original website.
 
@@ -119,7 +117,7 @@ Rendered and inspected in Chromium at **360, 390, 430, 768, 1024, 1280, 1440 and
 - zero horizontal overflow at every breakpoint (document `scrollWidth === clientWidth`);
 - mobile menu open/close, Escape key, outside-click close, link close and focus return;
 - scrollspy active states and sticky header elevation;
-- certificate and report lightboxes (open, close, backdrop click, Escape);
+- certificate lightbox (open, close, backdrop click, Escape);
 - no console errors, no failed requests, no broken images.
 
 ## Credits & licensing

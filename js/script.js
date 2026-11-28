@@ -10,7 +10,7 @@
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav__toggle");
   const menu = document.querySelector("#primary-navigation");
-  const desktop = window.matchMedia("(min-width: 1020px)");
+  const desktop = window.matchMedia("(min-width: 1160px)");
 
   /* ---- Mobile navigation ---- */
   if (toggle && menu) {
