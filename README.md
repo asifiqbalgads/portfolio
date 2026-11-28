@@ -15,14 +15,14 @@ Built with semantic HTML5, mobile-first CSS3 and vanilla JavaScript. No build st
 | Business name | Md. Asif Iqbal — Digital Marketing & Web Solutions |
 | Industry | Digital marketing, paid search, local SEO, web design, conversion tracking |
 | Location | Dhaka, Bangladesh (working with clients worldwide) |
-| Service areas | Google Search Ads · Lead Generation · Local SEO · Web Design & Development · Tracking & Analytics |
+| Service areas | Google Search Ads · Local SEO · Web Design & Development · Tracking & Analytics |
 | Contact | asifiqbal.gads@gmail.com · +880 1614 021914 · WhatsApp · Calendly (30 min) |
 | Social | LinkedIn, Instagram, X |
 | Credentials | Google Ads Search, Google Analytics, HubSpot Digital Advertising, Stape server-side tagging |
 
 ### Brand identity retained
 
-- **Logo:** the original personal brand mark is preserved. The supplied lightning-bolt growth mark is used as the primary logo (with an inverse version added for dark surfaces), and the original signature wordmark artwork (`images/logo.webp`) is shown unaltered in the contact panel.
+- **Logo:** a new transparent vector lock-up was drawn for the header and footer from the site's own typefaces (Oswald 600 name, Manrope 800 descriptor), so it stays inside the approved two-font system. The mark is a geometric "A" whose crossbar is a rising gold data line ending in a teal signal node — the search → site → measured growth story in one glyph. Delivered as `assets/logo/logo-primary.svg` (light surfaces), `logo-inverse.svg` (dark surfaces), the standalone `logo-mark.svg`, and a full favicon/touch-icon set. The older lightning-bolt mark and the signature wordmark artwork (`images/logo.webp`) are retired and no longer appear anywhere on the page.
 - **Colour palette:** original values only — ink `#021520`, `#0b2e40`, `#0d3348`, gold `#f0b429`, `#dda32d`, `#c99a20`, paper `#f8f7f2`, mist `#eef0f3`, text `#5e6b77`, plus the original accent/service colours `#00d4aa`, `#4facfe`, `#25d366`, `#0077b5`.
 - **Imagery:** all photography is the original website's own material (`images/hero.webp`). No stock or AI-generated imagery is presented as real client work.
 - **Typography (from the approved list):** **Oswald** for display headings (condensed, editorial, industry-appropriate for a performance marketing specialist) and **Manrope** for body copy and UI. Both are self-hosted.
