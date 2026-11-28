@@ -18,7 +18,7 @@ Then open `http://localhost:8000/`. To test the GitHub Pages project subdirector
 - `css/style.css` — responsive layout, design tokens and accessibility states
 - `js/script.js` — mobile navigation and certificate lightbox
 - `assets/logo/` — custom personal-brand wordmarks and favicon in SVG
-- `assets/icons/` — service icons in SVG
+- `assets/icons/` — service icons in SVG and original vendor marks in `assets/icons/brands/`
 - `assets/certificates/` — original certificate screenshots supplied for this redesign
 - `assets/images/portfolio-og.png` — 1200×630 social sharing image, with `portfolio-og.svg` as its editable vector source
 - `images/` — original portfolio imagery retained from the previous website
@@ -28,9 +28,9 @@ Then open `http://localhost:8000/`. To test the GitHub Pages project subdirector
 
 The redesign keeps the existing brand palette values in the CSS tokens: `#021520`, `#0b2e40`, `#0d3348`, `#f0b429`, `#DDA32D`, `#c99a20`, `#ffffff`, `#f8f7f2`, `#eef0f3`, `#96a0aa`, `#5e6b77`, `#00d4aa`, `#4facfe`, `#25D366`, `#1ebe5a`, `#0077B5` and `#0095e0`. The visual system is light-first; the original deep navy remains an ink/accent and footer color.
 
-The four primary service areas are Google Ads & Lead Generation, Local SEO, Web Design & Development, and Tracking & Analytics. The certificate gallery uses the user-provided images without editing them and opens each at full size. No case study content is rendered; the legacy `images/Case_study-1.webp` and `images/Case_study-2.webp` files are intentionally retained in the repository for possible future use. Other original files, including the previous logo and social-cover image, are also kept rather than deleted.
+The five focused service areas are Google Search Ads (Search only), Lead Generation, Local SEO, Web Design & Development, and Tracking & Analytics. Paid media is limited to Search Ads. The toolkit and service sections use genuine brand marks sourced from the CC0 Iconify Logos and Simple Icons sets; the Stape Academy mark is cropped from the supplied certificate. The custom personal wordmark remains the Md. Asif Iqbal identity. The certificate gallery uses the user-provided screenshots without editing them and opens each at full size. No case-study section or claims are rendered; the original case-study image files remain in the repository.
 
-There is no contact form or simulated submission. Contact actions use the existing email, phone/WhatsApp and social links. A client-project portfolio has not been added because no verified web project examples were supplied for this redesign.
+There is no contact form or simulated submission. Contact actions use the supplied email, phone/WhatsApp, LinkedIn, Instagram and X links. The Calendly inline booking widget uses the supplied 30-minute booking URL and is loaded only when the contact section approaches the viewport; a direct booking-page link remains available as a fallback. A client-project portfolio has not been added because no verified web project examples were supplied for this redesign.
 
 ## GitHub Pages
 

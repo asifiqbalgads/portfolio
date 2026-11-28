@@ -71,4 +71,39 @@
       dialogImage.alt = "";
     });
   }
+
+  const contactSection = document.querySelector("#contact");
+  const calendlyWidget = document.querySelector(".calendly-inline-widget");
+
+  if (contactSection && calendlyWidget) {
+    let calendlyRequested = false;
+
+    const loadCalendly = () => {
+      if (calendlyRequested) return;
+      calendlyRequested = true;
+
+      const calendlyStylesheet = document.createElement("link");
+      calendlyStylesheet.rel = "stylesheet";
+      calendlyStylesheet.href = "https://assets.calendly.com/assets/external/widget.css";
+      document.head.append(calendlyStylesheet);
+
+      const calendlyScript = document.createElement("script");
+      calendlyScript.src = "https://assets.calendly.com/assets/external/widget.js";
+      calendlyScript.async = true;
+      document.body.append(calendlyScript);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const contactObserver = new IntersectionObserver((entries, observer) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          loadCalendly();
+          observer.disconnect();
+        }
+      }, { rootMargin: "360px 0px" });
+
+      contactObserver.observe(contactSection);
+    } else {
+      loadCalendly();
+    }
+  }
 })();
