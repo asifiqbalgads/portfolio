@@ -437,6 +437,7 @@ blockquote {
 
 .brand {
   display: inline-flex;
+  flex: 0 0 auto; /* never shrink: the wordmark is nowrap and must not bleed into the nav */
   min-width: 0;
   align-items: center;
   gap: 10px;
@@ -451,6 +452,7 @@ blockquote {
 .brand__type {
   display: flex;
   min-width: 0;
+  flex: 0 0 auto;
   flex-direction: column;
   line-height: 1;
 }
@@ -734,7 +736,7 @@ blockquote {
   margin-top: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(46px, 13.2vw, 128px);
+  font-size: clamp(44px, 13.2vw, 74px);
   letter-spacing: 0.002em;
   line-height: 0.94;
   text-transform: uppercase;
@@ -1231,121 +1233,6 @@ blockquote {
 .service__marks .wide img {
   width: 46px;
   height: 18px;
-}
-
-/* ------------------------------------------------------------
-   Work — original Google Ads reports
-   ------------------------------------------------------------ */
-.work__grid {
-  display: grid;
-  gap: 20px;
-}
-
-.case {
-  display: grid;
-  overflow: hidden;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-card);
-}
-
-.case__media {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  background: var(--mist);
-  border-bottom: 1px solid var(--line-soft);
-  cursor: zoom-in;
-  width: 100%;
-  padding: 0;
-  border-top: 0;
-  border-right: 0;
-  border-left: 0;
-}
-
-.case__media img {
-  width: 100%;
-  height: auto;
-  transition: transform 500ms var(--ease);
-}
-
-.case__media:hover img {
-  transform: scale(1.02);
-}
-
-.case__zoom {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 9px;
-  color: var(--ink);
-  background: rgba(248, 247, 242, 0.94);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xs);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.case__body {
-  display: grid;
-  gap: 6px;
-  padding: 16px 18px 18px;
-}
-
-.case__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.case__meta b {
-  color: var(--gold-ink);
-}
-
-.case__title {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-
-.case__caption {
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-.work__note {
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 24px;
-  padding: 14px 16px;
-  color: var(--ink-soft);
-  background: rgba(240, 180, 41, 0.1);
-  border-left: 3px solid var(--gold);
-  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
-  font-size: 12.5px;
-  line-height: 1.62;
-}
-
-.work__note strong {
-  font-weight: 800;
 }
 
 /* ------------------------------------------------------------
@@ -2019,14 +1906,6 @@ body.nav-open .wa-float {
    ============================================================ */
 
 /* ---- 560px: small phones landscape / large phones ---- */
-@media (min-width: 480px) {
-  .work__note {
-    align-items: center;
-    flex-direction: row;
-    gap: 10px;
-  }
-}
-
 @media (min-width: 560px) {
   .hero__toolbelt {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2066,10 +1945,6 @@ body.nav-open .wa-float {
   .position__stats > div:first-child {
     padding-left: 0;
     border-left: 0;
-  }
-
-  .work__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .credentials__grid {
@@ -2115,15 +1990,6 @@ body.nav-open .wa-float {
   .service__foot {
     grid-column: 2 / 4;
     padding-top: 4px;
-  }
-
-  .work__note {
-    align-items: center;
-  }
-
-  .case__media img {
-    height: auto;
-    object-fit: contain;
   }
 
   .toolkit__grid {
@@ -2224,8 +2090,55 @@ body.nav-open .wa-float {
   }
 }
 
-/* ---- 1020px: desktop navigation inline ---- */
-@media (min-width: 1020px) {
+/* ---- 1024px: hero typography ramp (nav still collapses to a menu) ---- */
+@media (min-width: 1024px) {
+  .hero__title {
+    font-size: clamp(74px, 7.2vw, 92px);
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+    align-items: start;
+  }
+
+  .hero__index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 34px;
+    margin-top: 30px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__index li {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .hero__index li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero__index a {
+    min-height: 42px;
+    padding-right: 2px;
+  }
+
+  .hero__index b {
+    order: 2;
+  }
+
+  .hero__proof {
+    margin-top: 18px;
+  }
+
+  .hero__portrait img {
+    aspect-ratio: 4 / 4.9;
+    object-position: 50% 6%;
+  }
+}
+
+/* ---- 1160px: desktop navigation inline ---- */
+@media (min-width: 1160px) {
   .nav__toggle {
     display: none;
   }
@@ -2234,6 +2147,7 @@ body.nav-open .wa-float {
     position: static;
     display: flex;
     max-height: none;
+    min-height: 0; /* reset the mobile full-height sheet */
     align-items: center;
     gap: clamp(16px, 2vw, 26px);
     padding: 0;
@@ -2295,36 +2209,6 @@ body.nav-open .wa-float {
 
   .hero {
     padding-top: clamp(38px, 4.2vw, 56px);
-  }
-
-  .hero__index {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 34px;
-    margin-top: 30px;
-    padding-top: 4px;
-    border-top: 1px solid var(--line);
-  }
-
-  .hero__index li {
-    border-bottom: 1px solid var(--line-soft);
-  }
-
-  .hero__index li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .hero__index a {
-    min-height: 42px;
-    padding-right: 2px;
-  }
-
-  .hero__index b {
-    order: 2;
-  }
-
-  .hero__proof {
-    margin-top: 18px;
   }
 
   .hero__grid {
@@ -2438,10 +2322,6 @@ body.nav-open .wa-float {
     border-color: var(--gold-deep);
   }
 
-  .work__grid {
-    gap: 26px;
-  }
-
   .credentials__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
@@ -2520,7 +2400,7 @@ body.nav-open .wa-float {
 
 @media (min-width: 1280px) {
   .hero__title {
-    font-size: clamp(96px, 8.3vw, 116px);
+    font-size: clamp(92px, 7.6vw, 132px);
   }
 
   .hero__lead {
