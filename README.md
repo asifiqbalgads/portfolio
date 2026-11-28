@@ -1,37 +1,128 @@
-# Md. Asif Iqbal — Personal Portfolio
+# Md. Asif Iqbal — Digital Marketing & Web Solutions
 
-A lightweight, static personal portfolio for an independent Digital Marketing & Web Solutions Specialist. It is built with semantic HTML, CSS and vanilla JavaScript for GitHub Pages; no build step or runtime dependency is required.
+A premium, custom-built, fully responsive business homepage for **Md. Asif Iqbal**, an independent digital marketing and web solutions specialist based in Dhaka, Bangladesh.
+
+Built with semantic HTML5, mobile-first CSS3 and vanilla JavaScript. No build step, no framework and no runtime dependency — the site is published directly by GitHub Pages from this repository root.
+
+> This repository hosts a **redesign demo**. The homepage is marked `noindex, nofollow` so the demo does not compete with the live business website in search results.
+
+---
+
+## Brand research summary
+
+| Item | Value |
+| --- | --- |
+| Business name | Md. Asif Iqbal — Digital Marketing & Web Solutions |
+| Industry | Digital marketing, paid search, local SEO, web design, conversion tracking |
+| Location | Dhaka, Bangladesh (working with clients worldwide) |
+| Service areas | Google Search Ads · Lead Generation · Local SEO · Web Design & Development · Tracking & Analytics |
+| Contact | asifiqbal.gads@gmail.com · +880 1614 021914 · WhatsApp · Calendly (30 min) |
+| Social | LinkedIn, Instagram, X |
+| Credentials | Google Ads Search, Google Analytics, HubSpot Digital Advertising, Stape server-side tagging |
+
+### Brand identity retained
+
+- **Logo:** the original personal brand mark is preserved. The supplied lightning-bolt growth mark is used as the primary logo (with an inverse version added for dark surfaces), and the original signature wordmark artwork (`images/logo.webp`) is shown unaltered in the contact panel.
+- **Colour palette:** original values only — ink `#021520`, `#0b2e40`, `#0d3348`, gold `#f0b429`, `#dda32d`, `#c99a20`, paper `#f8f7f2`, mist `#eef0f3`, text `#5e6b77`, plus the original accent/service colours `#00d4aa`, `#4facfe`, `#25d366`, `#0077b5`.
+- **Imagery:** all photography and reporting imagery is the original website's own material (`images/hero.webp`, the two Google Ads report screenshots). No stock or AI-generated imagery is presented as real client work. The reports are shown unretouched, with figures exactly as recorded.
+- **Typography (from the approved list):** **Oswald** for display headings (condensed, editorial, industry-appropriate for a performance marketing specialist) and **Manrope** for body copy and UI. Both are self-hosted.
+
+---
+
+## Design direction
+
+An **editorial performance report** aesthetic: oversized condensed headlines, a strict hairline grid, numbered section kickers, and a restrained navy/paper canvas where gold is reserved for conversion accents. Sections read like a well-set analytics document rather than a generic marketing template.
+
+Key design decisions:
+
+- Asymmetric hero: full-bleed headline above a two-column composition (copy + portrait card with a service ledger). No centred "hero template".
+- Services as a **data ledger** — numbered rows with capability chips and platform marks, not repeated rounded cards.
+- Original Google Ads reports presented as evidence, with an honest disclaimer.
+- Deep-navy "standards" band and contact section to alternate rhythm; a single gold CTA colour throughout.
+- Mobile-first: the layout is composed at 360 px upward, the mobile menu is a full-height sheet with a phone/email footer, and the floating WhatsApp button never overlaps the footer or the menu.
+
+### Homepage sections
+
+1. Sticky header with brand mark, desktop nav, scrollspy and primary CTA
+2. Signature hero + five-service ticker strip
+3. Profile / positioning statement and proof statistics
+4. Services (five, numbered ledger rows)
+5. Selected work — original Google Ads reports with lightbox
+6. Working standards (why choose us)
+7. Toolkit by discipline
+8. Certifications (original certificate documents, lightbox)
+9. Contact and final CTA (direct contact panel + signature)
+10. Footer and floating WhatsApp action
+
+---
+
+## Project structure
+
+```
+.
+├── index.html                  # Homepage: meta, Open Graph, JSON-LD, all sections
+├── css/
+│   └── style.css               # Design tokens, components, mobile-first breakpoints
+├── js/
+│   └── script.js               # Nav, scroll state, scrollspy, reveal, lightbox
+├── fonts/                      # Self-hosted Oswald + Manrope (SIL OFL)
+├── images/                     # Original site photography (hero, portfolio reports)
+├── assets/
+│   ├── logo/                   # Original mark, inverse mark, favicon, touch icon
+│   ├── icons/brands/           # Original vendor/platform SVG marks
+│   ├── certificates/           # Original certificate documents + optimised thumbs
+│   └── images/                 # Social card and optimised report images
+├── robots.txt
+├── sitemap.xml
+├── .nojekyll
+└── README.md
+```
+
+All paths are **relative**, so the site works both at `https://<user>.github.io/portfolio/` and on a custom domain.
+
+---
 
 ## Local preview
 
-From the repository root, run:
-
 ```sh
 python3 -m http.server 8000
+# then open http://localhost:8000/
 ```
 
-Then open `http://localhost:8000/`. To test the GitHub Pages project subdirectory locally, run the same server from the repository's parent directory and open `http://localhost:8000/portfolio/`. All page assets and section links use relative paths so they work from the GitHub Pages `/portfolio/` URL as well.
+To reproduce the GitHub Pages project subdirectory, serve the parent directory and open `http://localhost:8000/portfolio/`.
 
-## Project files
+---
 
-- `index.html` — homepage, metadata, structured data and content
-- `css/style.css` — responsive layout, design tokens and accessibility states
-- `js/script.js` — mobile navigation and certificate lightbox
-- `assets/logo/` — custom personal-brand wordmarks and favicon in SVG
-- `assets/icons/` — service icons in SVG and original vendor marks in `assets/icons/brands/`
-- `assets/certificates/` — original certificate screenshots supplied for this redesign
-- `assets/images/portfolio-og.png` — 1200×630 social sharing image, with `portfolio-og.svg` as its editable vector source
-- `images/` — original portfolio imagery retained from the previous website
-- `fonts/manrope-latin-wght-normal.woff2` — locally served Manrope variable font; its SIL Open Font License is in `fonts/LICENSE-Manrope.txt`
+## Deployment (GitHub Pages)
 
-## Brand and content notes
+1. Repository → **Settings → Pages**.
+2. **Source:** Deploy from a branch → branch `main`, folder `/ (root)`.
+3. Save. The site publishes at `https://asifiqbalgads.github.io/portfolio/`.
+4. `.nojekyll` is included so files are served exactly as committed.
 
-The redesign keeps the existing brand palette values in the CSS tokens: `#021520`, `#0b2e40`, `#0d3348`, `#f0b429`, `#DDA32D`, `#c99a20`, `#ffffff`, `#f8f7f2`, `#eef0f3`, `#96a0aa`, `#5e6b77`, `#00d4aa`, `#4facfe`, `#25D366`, `#1ebe5a`, `#0077B5` and `#0095e0`. The visual system is light-first; the original deep navy remains an ink/accent and footer color.
+No build step is required.
 
-The five focused service areas are Google Search Ads (Search only), Lead Generation, Local SEO, Web Design & Development, and Tracking & Analytics. Paid media is limited to Search Ads. The toolkit and service sections use genuine brand marks sourced from the CC0 Iconify Logos and Simple Icons sets; the Stape Academy mark is cropped from the supplied certificate. The custom personal wordmark remains the Md. Asif Iqbal identity. The certificate gallery uses the user-provided screenshots without editing them and opens each at full size. No case-study section or claims are rendered; the original case-study image files remain in the repository.
+---
 
-There is no contact form or simulated submission. Contact actions use the supplied email, phone/WhatsApp, LinkedIn, Instagram and X links. The Calendly inline booking widget uses the supplied 30-minute booking URL and is loaded only when the contact section approaches the viewport; a direct booking-page link remains available as a fallback. A client-project portfolio has not been added because no verified web project examples were supplied for this redesign.
+## Implementation notes
 
-## GitHub Pages
+- **No fake functionality.** There is no contact form: all contact actions use the real email, phone, WhatsApp and Calendly destinations. No simulated submission or success message exists.
+- **Accessibility:** semantic landmarks, a skip link, visible focus states, `aria-expanded` on the menu toggle, focus return from the lightbox dialog, 44 px+ touch targets, keyboard-operable lightboxes, and reduced-motion support. Small gold text uses a darkened token (`#8a6512`) so small-text contrast meets WCAG AA (4.5:1+) on paper and white.
+- **Performance:** a single CSS file and a single deferred JS file; locally hosted subset fonts; WebP report thumbnails; the four certificate images are lazy-loaded as ~20–30 KB WebP thumbs with the full-resolution originals opening only in the lightbox.
+- **SEO:** descriptive title/description, Open Graph and Twitter cards with a dedicated 1200×630 social image, and Person JSON-LD (contact details, `knowsAbout`, `hasCredential`).
+- **Noindex:** the demo uses `<meta name="robots" content="noindex, nofollow">` as required so it does not compete with the original website.
 
-The site is plain static content and can be published from the repository root. Keep the paths relative when adding assets so they continue to resolve from the `/portfolio/` project URL. The repository's `.nojekyll` file is retained.
+## Testing performed
+
+Rendered and inspected in Chromium at **360, 390, 430, 768, 1024, 1280, 1440 and 1920 px**:
+
+- zero horizontal overflow at every breakpoint (document `scrollWidth === clientWidth`);
+- mobile menu open/close, Escape key, outside-click close, link close and focus return;
+- scrollspy active states and sticky header elevation;
+- certificate and report lightboxes (open, close, backdrop click, Escape);
+- no console errors, no failed requests, no broken images.
+
+## Credits & licensing
+
+- Oswald and Manrope — SIL Open Font License (see `fonts/`).
+- Platform icons — original vendor marks from Simple Icons / Iconify Logos (CC0), retained from the existing website.
