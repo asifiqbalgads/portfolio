@@ -24,7 +24,7 @@ Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this
 ## Design notes
 
 - The logo is an A with an i cut out of it. The gold dot stands for one customer, and it is the same dot that travels down the services section.
-- Colours: ink `#021520`, gold `#f0b429`, mist `#eef0f3`, white, teal `#00d4aa` and blue `#0077b5`. One phrase in every heading (`class="hl"`) takes the section's colour, set as `--hl` in the stylesheet.
+- Colours: ink `#021520`, gold `#f0b429`, mist `#eef0f3`, white. Teal `#00d4aa` marks a recorded enquiry only. Headings are ink, and the closing phrase (`class="hl"`) runs from ink into gold. On dark sections it runs from white into gold.
 - Typeface: Mona Sans, self-hosted, SIL Open Font License (`fonts/LICENSE-MonaSans.txt`).
 - The results page, map, website and tracking pictures in the services section are examples drawn in HTML. They are not client work, and they use whatever search the visitor types. The kitchen photos in the website demo are 3D renders made for this site, so there is no photo licence to worry about.
 
