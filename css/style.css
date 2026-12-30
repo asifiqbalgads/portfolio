@@ -217,7 +217,7 @@ h1 > span { display: block; }
 }
 @media (min-width: 1024px) { .ask__row { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 0; } }
 
-@media (min-width: 1024px) and (max-width: 1239.98px) { .hero__certs { max-width: 330px; } .hero__tags { right: 66px; } .ask__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .field input { font-size: 1rem; } .field button { padding: 0 17px; } }
+@media (min-width: 1024px) and (max-width: 1239.98px) { .hero__certs { max-width: 330px; } .hero__tags { right: 42px; } .ask__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .field input { font-size: 1rem; } .field button { padding: 0 17px; } }
 
 /* Services journey */
 .steps li:nth-child(1)::before { background: var(--gold); }
