@@ -1,187 +1,134 @@
-/* ============================================================
-   Md. Asif Iqbal — homepage interactions
-   Mobile navigation · scroll state · scrollspy · reveal · lightbox
-   ============================================================ */
 (() => {
   "use strict";
-
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const root = document.documentElement;
-  const body = document.body;
-  const header = document.querySelector(".site-header");
-  const toggle = document.querySelector(".nav__toggle");
-  const menu = document.querySelector("#primary-navigation");
-  const desktop = window.matchMedia("(min-width: 1160px)");
 
-  /* ---- Mobile navigation ---- */
-  if (toggle && menu) {
-    const setMenu = (open, returnFocus = false) => {
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-      menu.classList.toggle("is-open", open);
-      body.classList.toggle("nav-open", open);
-      root.classList.toggle("nav-locked", open);
-      if (!open && returnFocus) toggle.focus();
-    };
+  /* Header */
+  const top = $("[data-top]");
+  const onScroll = () => top.classList.toggle("is-stuck", window.scrollY > 12);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-    toggle.addEventListener("click", () => {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
-    });
+  const toggle = $(".top__toggle");
+  const menu = $("#menu");
+  const setMenu = (open) => {
+    root.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  toggle.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
+  menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && root.classList.contains("menu-open")) { setMenu(false); toggle.focus(); }
+  });
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", () => setMenu(false));
 
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest("a")) setMenu(false);
-    });
+  /* One search, used in every example on the page */
+  const FALLBACK = "emergency plumber near me";
+  let query = FALLBACK;
+  const clean = (s) => s.replace(/\s+/g, " ").trim().slice(0, 44) || FALLBACK;
+  const core = (s) => s.replace(/\s*\bnear me\b\s*/i, " ").trim() || s;
+  const title = (s) => core(s).replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase());
+  const slug = (s) => core(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 34) || "your-service";
+  const fill = (sel, text) => $$(sel).forEach((el) => { el.textContent = text; });
+  const setQuery = (raw) => {
+    query = clean(raw);
+    fill("[data-q]", query);
+    fill("[data-q-title]", title(query));
+    fill("[data-q-slug]", slug(query));
+    writeBrief();
+  };
 
-    document.addEventListener("click", (event) => {
-      if (toggle.getAttribute("aria-expanded") === "true" && header && !header.contains(event.target)) {
-        setMenu(false);
-      }
-    });
+  const ask = $("[data-ask]");
+  const input = $("[data-q-input]", ask);
+  input.addEventListener("input", () => setQuery(input.value));
+  input.addEventListener("focus", () => input.select());
+  ask.addEventListener("submit", (e) => {
+    e.preventDefault();
+    input.blur();
+    $("#services").scrollIntoView();
+  });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setMenu(false, true);
-      }
-    });
-
-    const resetOnDesktop = (event) => {
-      if (event.matches) setMenu(false);
-    };
-
-    if (typeof desktop.addEventListener === "function") {
-      desktop.addEventListener("change", resetOnDesktop);
-    } else {
-      desktop.addListener(resetOnDesktop);
-    }
+  /* Contact message */
+  const brief = $("[data-brief]");
+  const biz = $("#biz");
+  const list = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+  function writeBrief() {
+    const needs = $$("input[name=need]:checked", brief).map((i) => i.value);
+    const name = biz.value.trim();
+    let msg = needs.length ? `Hi Asif, I need help with ${list(needs)}` : "Hi Asif, I would like to talk about my marketing";
+    msg += name ? ` for ${name}.` : ".";
+    if (query !== FALLBACK) msg += ` My customers search for "${query}".`;
+    $("[data-msg]").textContent = msg;
+    $("[data-wa]").href = `https://wa.me/8801614021914?text=${encodeURIComponent(msg)}`;
+    $("[data-mail]").href = `mailto:asifiqbal.gads@gmail.com?subject=${encodeURIComponent(needs.length ? `Help with ${list(needs)}` : "Website enquiry")}&body=${encodeURIComponent(msg)}`;
   }
+  brief.addEventListener("input", writeBrief);
+  brief.addEventListener("submit", (e) => { e.preventDefault(); $("[data-wa]").click(); });
+  $$("[data-need]").forEach((a) => a.addEventListener("click", () => {
+    const want = a.dataset.need.toLowerCase();
+    $$("input[name=need]", brief).forEach((i) => { i.checked = i.value.toLowerCase() === want; });
+    writeBrief();
+  }));
+  setQuery(input.value);
 
-  /* ---- Header elevation while the page is scrolled ---- */
-  if (header) {
-    let ticking = false;
-    const syncHeader = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
-      ticking = false;
-    };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(syncHeader);
-        }
-      },
-      { passive: true }
-    );
-    syncHeader();
-  }
-
-  /* ---- Scrollspy for desktop navigation ---- */
-  const navLinks = Array.from(document.querySelectorAll(".nav__menu a[href^='#']"));
-  const spySections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
-
-  if ("IntersectionObserver" in window && spySections.length) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            const active = link.getAttribute("href") === `#${entry.target.id}`;
-            link.classList.toggle("is-active", active);
-            if (active) {
-              link.setAttribute("aria-current", "location");
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          });
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-
-    spySections.forEach((section) => spy.observe(section));
-  }
-
-  /* ---- Reveal on scroll (progressive enhancement) ---- */
-  const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
-
-  if (revealItems.length) {
-    if ("IntersectionObserver" in window) {
-      revealItems.forEach((item, index) => {
-        item.style.setProperty("--reveal-delay", `${(index % 4) * 70}ms`);
-      });
-
-      const revealer = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -6% 0px", threshold: 0 }
-      );
-
-      revealItems.forEach((item) => revealer.observe(item));
-
-      /* Safety net: content must never stay hidden if the observer
-         is throttled, unsupported mid-session, or the page is printed. */
-      const revealAll = () => revealItems.forEach((item) => item.classList.add("is-visible"));
-      window.setTimeout(revealAll, 2600);
-      window.addEventListener("beforeprint", revealAll);
-    } else {
-      revealItems.forEach((item) => item.classList.add("is-visible"));
-    }
-  }
-
-  /* ---- Document lightbox ---- */
-  const dialog = document.querySelector(".lightbox");
-  const dialogImage = dialog?.querySelector("img");
-  const dialogTitle = dialog?.querySelector("#lightbox-title");
-  const dialogClose = dialog?.querySelector(".lightbox__close");
-  let lastTrigger = null;
-
-  if (dialog && dialogImage) {
-    const openDialog = (trigger) => {
-      const source = trigger.getAttribute("data-lightbox");
-      if (!source) return;
-
-      if (typeof dialog.showModal !== "function") {
-        window.open(source, "_blank", "noopener,noreferrer");
-        return;
-      }
-
-      lastTrigger = trigger;
-      dialogImage.src = source;
-      dialogImage.alt = trigger.querySelector("img")?.alt || "Document preview";
-      if (dialogTitle) {
-        dialogTitle.textContent = trigger.getAttribute("data-lightbox-title") || "Document preview";
-      }
-      dialog.showModal();
-    };
-
-    document.querySelectorAll("[data-lightbox]").forEach((trigger) => {
-      trigger.addEventListener("click", () => openDialog(trigger));
+  /* Certificates */
+  const certs = $$(".cert");
+  const wide = window.matchMedia("(min-width: 1024px)");
+  certs.forEach((c) => $(".cert__tab", c).addEventListener("click", () => {
+    const shut = !wide.matches && c.classList.contains("is-open");
+    certs.forEach((o) => {
+      const on = o === c && !shut;
+      o.classList.toggle("is-open", on);
+      $(".cert__tab", o).setAttribute("aria-expanded", String(on));
     });
+  }));
+  wide.addEventListener("change", () => { if (wide.matches && !$(".cert.is-open")) $(".cert__tab", certs[0]).click(); });
 
-    dialogClose?.addEventListener("click", () => dialog.close());
+  const box = $(".lightbox");
+  const boxImg = $("img", box);
+  $$("[data-lightbox]").forEach((a) => a.addEventListener("click", (e) => {
+    if (typeof box.showModal !== "function" || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    boxImg.src = a.href;
+    boxImg.alt = `${a.dataset.title}, full certificate`;
+    $("#lightbox-title").textContent = a.dataset.title;
+    box.showModal();
+  }));
+  $("button", box).addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
 
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
+  /* What is on screen */
+  const scenes = $$("[data-scene]");
+  const dock = $("[data-dock]");
+  const floatBtn = $(".float");
+  if ("IntersectionObserver" in window) {
+    const play = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.closest("[data-scene]").classList.add("is-on"); play.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -28% 0px" });
+    scenes.forEach((s) => play.observe($(".scene__visual", s)));
+
+    const seen = new Map();
+    const dockWatch = new IntersectionObserver((es) => {
+      es.forEach((e) => seen.set(e.target, e.isIntersecting));
+      const on = ![...seen.values()].some(Boolean);
+      dock.classList.toggle("is-on", on);
+      floatBtn.classList.toggle("is-on", on);
     });
+    [$(".hero .actions"), $(".ask"), $("#contact"), $(".foot")].forEach((el) => dockWatch.observe(el));
 
-    dialog.addEventListener("close", () => {
-      dialogImage.removeAttribute("src");
-      dialogImage.alt = "";
-      if (lastTrigger) lastTrigger.focus();
-    });
+    const links = $$(".top__nav > a");
+    const spy = new IntersectionObserver((es) => es.forEach((e) => {
+      const link = links.find((l) => l.hash === `#${e.target.id}`);
+      if (e.isIntersecting) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
+    }), { rootMargin: "-45% 0px -54% 0px" });
+    links.forEach((l) => spy.observe($(l.hash)));
+  } else {
+    scenes.forEach((s) => s.classList.add("is-on"));
+    floatBtn.classList.add("is-on");
   }
+  window.addEventListener("beforeprint", () => scenes.forEach((s) => s.classList.add("is-on")));
 
-  /* ---- Footer year ---- */
-  const year = document.querySelector("#year");
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  /* ---- Mark JS-ready state ---- */
-  root.classList.add("js-ready");
+  $("#year").textContent = String(new Date().getFullYear());
 })();
