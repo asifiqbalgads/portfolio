@@ -6,7 +6,10 @@
 
   /* Header */
   const top = $("[data-top]");
-  const onScroll = () => top.classList.toggle("is-stuck", window.scrollY > 12);
+  const onScroll = () => {
+    const room = root.scrollHeight - window.innerHeight;
+    top.style.setProperty("--read", room > 0 ? Math.min(1, window.scrollY / room).toFixed(4) : 0);
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -19,6 +22,7 @@
   };
   toggle.addEventListener("click", () => setMenu(!root.classList.contains("menu-open")));
   menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
+  document.addEventListener("click", (e) => { if (root.classList.contains("menu-open") && !e.target.closest(".top__bar")) setMenu(false); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && root.classList.contains("menu-open")) { setMenu(false); toggle.focus(); }
   });
@@ -37,6 +41,7 @@
     fill("[data-q]", query);
     fill("[data-q-title]", title(query));
     fill("[data-q-slug]", slug(query));
+    fill("[data-q-core]", core(query));
     writeBrief();
   };
 

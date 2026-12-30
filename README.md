@@ -1,6 +1,6 @@
 # Md. Asif Iqbal, portfolio
 
-One-page portfolio for Md. Asif Iqbal: Google Ads, local SEO, web design and conversion tracking for local service businesses.
+One-page portfolio for Md. Asif Iqbal: SEO, Google Ads, web design and conversion tracking for local service businesses.
 
 Live: https://asifiqbalgads.github.io/portfolio/
 
@@ -14,17 +14,19 @@ Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this
 | Colours, spacing, layout | `css/style.css` (colours are at the top, under `:root`) |
 | Menu, search example, contact message, certificates | `js/script.js` |
 | Portrait | `images/portrait-cutout.webp`, `images/portrait-cutout-560.webp`, `images/portrait-avatar.webp` |
-| Logo | `assets/logo/` |
+| Logo | `assets/logo/logo-*.svg` |
+| Browser tab icon | `favicon.ico`, `assets/logo/site-icon.svg`, `assets/logo/site-icon-180.png` (phones) |
+| Photos in the website demo | `images/demo/` |
 | Platform logos | `assets/icons/brands/` |
 | Certificates | `assets/certificates/`, small versions in `thumbs/` |
-| Image shown when the link is shared | `assets/images/portfolio-og.jpg` (1200 x 630) |
+| Image shown when the link is shared | `assets/images/portfolio-share.jpg` (1200 x 630) |
 
 ## Design notes
 
 - The logo is an A with an i cut out of it. The gold dot stands for one customer, and it is the same dot that travels down the services section.
-- Colours: ink `#021520`, gold `#f0b429`, mist `#eef0f3`, white, with teal `#00d4aa` only for a recorded enquiry.
+- Colours: ink `#021520`, gold `#f0b429`, mist `#eef0f3`, white, teal `#00d4aa` and blue `#0077b5`. One phrase in every heading (`class="hl"`) takes the section's colour, set as `--hl` in the stylesheet.
 - Typeface: Mona Sans, self-hosted, SIL Open Font License (`fonts/LICENSE-MonaSans.txt`).
-- The search result, map, website and tracking pictures in the services section are examples drawn in HTML. They are not client work, and they use whatever search the visitor types.
+- The results page, map, website and tracking pictures in the services section are examples drawn in HTML. They are not client work, and they use whatever search the visitor types. The kitchen photos in the website demo are 3D renders made for this site, so there is no photo licence to worry about.
 
 ## Search engines
 
