@@ -30,6 +30,10 @@ Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this
 
 The page carries `<meta name="robots" content="noindex, nofollow">`, so Google does not list it. Delete that line in `index.html` to allow indexing.
 
+## After changing CSS, JavaScript or a logo
+
+Browsers keep old copies for a while. In `index.html`, change the number after `?v=` on that file (today's date works) so visitors get the new one straight away.
+
 ## Preview on a computer
 
 ```sh
