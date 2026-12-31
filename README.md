@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this
 | Text, links, sections | `index.html` |
 | Colours, spacing, layout | `css/style.css` (colours are at the top, under `:root`) |
 | Menu, search example, contact message, certificates | `js/script.js` |
-| Portrait | `images/portrait-cutout.webp`, `images/portrait-cutout-560.webp`, `images/portrait-avatar.webp` |
+| Portrait | `images/md-asif-iqbal-*.webp`, and `images/md-asif-iqbal.jpg` for search engines |
 | Logo | `assets/logo/logo-*.svg` |
 | Browser tab icon | `favicon.ico`, `assets/logo/site-icon.svg`, `assets/logo/site-icon-180.png` (phones) |
 | Photos in the website demo | `images/demo/` |
@@ -30,7 +30,10 @@ Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this
 
 ## Search engines
 
-The page carries `<meta name="robots" content="noindex, nofollow">`, so Google does not list it. Delete that line in `index.html` to allow indexing.
+- The page is open to search engines (`index, follow`), with one canonical address: https://asifiqbalgads.github.io/portfolio/
+- Title, description and the structured data (`application/ld+json`: the person, services, certificates and questions) are in the `<head>` of `index.html`. If a service, certificate, question or phone number changes on the page, change it there too.
+- After a real content change, update `<lastmod>` in `sitemap.xml`.
+- There is no `robots.txt` here on purpose. Search engines only read that file at the root of a domain, never in a folder such as `/portfolio/`. The sitemap is submitted in Search Console instead.
 
 ## After changing CSS, JavaScript or a logo
 
