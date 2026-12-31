@@ -34,7 +34,7 @@ Plain HTML, CSS and JavaScript. There is no build step: GitHub Pages serves this
 - Title, description and the structured data (`application/ld+json`: the person, services, certificates and questions) are in the `<head>` of `index.html`. If a service, certificate, question or phone number changes on the page, change it there too.
 - After a real content change, update `<lastmod>` in `sitemap.xml`.
 - There is no `robots.txt` here on purpose. Search engines only read that file at the root of a domain, never in a folder such as `/portfolio/`. The sitemap is submitted in Search Console instead.
-- Keep `googlec5878d4d0aa04dbe.html` (Search Console ownership) and `a6f42d68312f5d573ccf4b0b325be397.txt` (IndexNow, used by Bing). Removing them ends the verification.
+- Keep `googlec5878d4d0aa04dbe.html` (Search Console ownership) and `a6f42d68312f5d573ccf4b0b325be397.txt` (IndexNow, used by Bing), and the `msvalidate.01` line in `index.html` (Bing Webmaster Tools). Removing them ends the verification.
 
 ## After changing CSS, JavaScript or a logo
 
